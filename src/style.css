@@ -1,0 +1,461 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #2b0508;
+    color: #f5d78e;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#app {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.envelope-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    animation: fadeIn 2s ease;
+}
+
+.envelope {
+    width: 260px;
+    height: 170px;
+    background: linear-gradient(135deg, #e2b94f, #805313);
+    position: relative;
+    border: 3px solid #f5d78e;
+    box-shadow: 0 0 35px #d4af37;
+    border-radius: 5px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 127px solid transparent;
+    border-right: 127px solid transparent;
+    border-top: 95px solid #f5d78e;
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 2;
+}
+
+.seal {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #750b12;
+    border: 2px solid #fff0a0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffd76a;
+    z-index: 3;
+}
+
+.envelope-screen h1 {
+    font-size: 34px;
+    text-shadow: 0 0 15px #d4af37;
+}
+
+.envelope-screen h2 {
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+button {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #f5d78e, #bd8723);
+    color: #3b0909;
+    border: 2px solid #fff0a0;
+    border-radius: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #d4af37;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.invitation-screen {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    padding: 30px 15px;
+    width: 100%;
+    animation: fadeIn 2s ease;
+}
+
+.invitation-screen h1 {
+    font-size: 34px;
+    text-shadow: 0 0 15px #d4af37;
+}
+
+.invitation-screen h2 {
+    font-style: italic;
+}
+
+.invitation-screen h3 {
+    letter-spacing: 3px;
+    margin: 12px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.opening .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.opening .seal {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.invitation-screen {
+    border: 5px double #d4af37;
+    outline: 2px solid #f5d78e;
+    outline-offset: 7px;
+    max-width: 420px;
+    margin: 20px auto;
+    background: rgba(65, 5, 12, 0.85);
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.4);
+}
+
+.invitation-screen h1 {
+    color: #f5d78e;
+    font-size: 32px;
+    text-shadow: 0 0 15px #d4af37;
+}
+
+.invitation-screen p {
+    color: #ffe6a3;
+    line-height: 1.7;
+}
+.schedule {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.event {
+    border: 1px solid #d4af37;
+    background: linear-gradient(135deg, #4b080e, #260307);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 0 12px rgba(212,175,55,0.2);
+}
+
+.event span {
+    font-size: 25px;
+}
+
+.event h3 {
+    color: #f5d78e;
+    margin: 8px;
+}
+
+.event p {
+    color: white;
+    letter-spacing: 2px;
+}
+.reception-venue {
+    width: 100%;
+    margin-top: 20px;
+    padding: 22px 12px;
+    border: 2px double #d4af37;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #510a12, #260307);
+    box-shadow: 0 0 20px rgba(212,175,55,0.3);
+}
+
+.reception-venue h2 {
+    color: #f5d78e;
+    margin: 12px;
+}
+
+.reception-venue h3 {
+    color: #fff0a0;
+    margin: 10px;
+}
+
+.venue-divider {
+    color: #d4af37;
+    margin: 15px;
+    letter-spacing: 5px;
+}
+.location-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 18px;
+    background: linear-gradient(135deg, #f5d78e, #bd8723);
+    color: #3b0909;
+    text-decoration: none;
+    border: 1px solid #fff0a0;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px #d4af37;
+}
+.parents-name {
+    font-size: 14px;
+    color: #e8c979;
+    font-style: italic;
+    letter-spacing: 1px;
+    margin-top: -5px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 8px #d4af37;
+}
+/* ROYAL WEDDING COUNTDOWN */
+
+.countdown-section {
+    margin: 25px auto;
+    padding: 20px 10px;
+    text-align: center;
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+    background: rgba(43, 5, 8, 0.8);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+.countdown-section h2 {
+    color: #f5d78e;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.count-box {
+    width: 65px;
+    padding: 12px 5px;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #650b12, #2b0508);
+}
+
+.count-box span {
+    display: block;
+    color: #ffd76a;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.count-box small {
+    display: block;
+    color: #f5d78e;
+    font-size: 11px;
+    margin-top: 5px;
+}
+@keyframes goldenFall {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+/* ROYAL WEDDING & RECEPTION CARDS */
+
+.event-card {
+    position: relative;
+    margin: 25px auto;
+    padding: 25px 18px;
+    max-width: 550px;
+    text-align: center;
+    background: linear-gradient(
+        145deg,
+        #4a080d,
+        #210306,
+        #4a080d
+    );
+    border: 2px solid #d4af37;
+    border-radius: 18px;
+    box-shadow:
+        0 0 12px rgba(212, 175, 55, 0.35),
+        inset 0 0 15px rgba(212, 175, 55, 0.12);
+}
+
+.event-card h2 {
+    color: #ffd76a;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+.event-card p {
+    color: #f5d78e;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 8px 0;
+}
+
+.event-card .event-date {
+    color: #ffd700;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.event-card .location-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 11px 22px;
+    color: #2b0508;
+    background: linear-gradient(135deg, #ffe9a3, #d4af37);
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.event-card .location-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 18px #ffd700;
+}
+/* PREMIUM ROYAL GOLDEN 3D CARDS */
+
+.event-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        #500910,
+        #260307,
+        #4a080d
+    );
+
+    border: 2px solid #e5bd55;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 12px rgba(255, 215, 0, 0.35),
+        0 0 30px rgba(255, 190, 50, 0.18),
+        inset 0 0 25px rgba(255, 215, 0, 0.12),
+        0 15px 30px rgba(0, 0, 0, 0.45);
+
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* INNER GOLDEN BORDER */
+
+.event-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(255, 215, 120, 0.65);
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+/* GOLDEN HEADING */
+
+.event-card h2 {
+    color: #ffe5a0;
+    text-shadow:
+        0 0 8px rgba(255, 215, 0, 0.5),
+        0 0 18px rgba(255, 190, 50, 0.25);
+}
+
+/* GOLDEN DATE */
+
+.event-card .event-date {
+    color: #ffdc70;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.45);
+}
+
+/* CARD HOVER EFFECT */
+
+@media (hover: hover) {
+    .event-card:hover {
+        transform: translateY(-5px);
+        box-shadow:
+            0 0 20px rgba(255, 215, 0, 0.5),
+            0 0 40px rgba(255, 190, 50, 0.25),
+            0 18px 35px rgba(0, 0, 0, 0.5);
+    }
+}
+/* ROYAL GOLDEN SHIMMER */
+
+/* MOVING ROYAL GOLDEN BORDER */
+
+.event-card {
+    position: relative;
+    isolation: isolate;
+    border: 2px solid transparent;
+    background:
+        linear-gradient(145deg, #500910, #260307, #4a080d) padding-box,
+        conic-gradient(
+            from var(--gold-angle, 0deg),
+            #8b681e,
+            #8b681e 65%,
+            #fff4b0 75%,
+            #ffd700 80%,
+            #8b681e 90%,
+            #8b681e
+        ) border-box;
+
+    animation: moveGold 3s linear infinite;
+}
+
+@property --gold-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes moveGold {
+    to {
+        --gold-angle: 360deg;
+    }
+}
+
